@@ -1,0 +1,413 @@
+.index{
+  width: 100%;
+  margin:0px auto;
+  display: flex;
+  flex-direction: column;
+  align-content: space-around;
+  justify-content: space-around; 
+  padding: 10px;
+  background-color: #F6FDF3;
+  box-sizing: border-box;
+}
+
+.index-1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #8D6E6380;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-bottom: 10px;
+  width: 1200px;
+  margin:0px auto;
+}
+
+.index-1-1 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-content: space-around;
+  justify-content: space-around; 
+  padding-left: 10px;
+}
+
+.index-1-1 a {
+  font-size: 12px;
+  color: #8D6E63; 
+  text-decoration: none; 
+}
+
+.index-1-2 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-content: space-around;
+  justify-content: space-around; 
+
+}
+
+
+.index-1-2 a {
+  font-size: 12px;
+  color: #8D6E63; 
+  text-decoration: none; 
+}
+
+#map {
+height: 600px;    
+width: 100%;
+}
+
+.index-2 {
+  display: flex;
+  flex-direction: column;
+  align-content: space-around;
+  justify-content: space-around; 
+  padding: 0px;
+  margin: 0px auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #8D6E6380;
+  width: 1200px;
+  margin:0px auto;     
+}
+
+.index-2 a {
+  font-size: 14px;
+  color: #8D6E63; 
+  text-decoration: none; 
+}
+
+.index-2-1{
+  margin: 10px 10px 0 10px;
+}
+
+
+
+
+.index-2-2 {
+  position: relative;
+  width: 100%;
+  padding: 0px 0;
+  box-sizing: border-box;
+}
+
+/* 中央の縦線 */
+.index-2-2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background-color: #8D6E63;
+  transform: translateX(-50%);
+}
+
+/* 年・月 */
+.timeline-heading {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 35px 0;
+  z-index: 1;
+}
+
+.timeline-heading span {
+  background-color: #8D6E63;
+  color: #F6FDF3;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius:30px;
+}
+
+.timeline-month span {
+  font-size: 18px;
+}
+
+/* 日ごとの記録 */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 100px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* 左側の写真 */
+.timeline-photo {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.timeline-photo img {
+  width: 80%;
+  max-width: 300px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #8D6E6380;
+}
+
+.no-image {
+  width: 80%;
+  max-width: 300px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #F6FDF3;
+  color: #8D6E63;
+  border-radius: 6px;
+}
+
+/* 中央の日付 */
+.timeline-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.timeline-day {
+  color: #F6FDF3;
+  background-color: #8D6E63;
+  border: 4px solid #F6FDF3;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+/* 右側の本文 */
+.timeline-content {
+  min-width: 0;
+  padding: 10px;
+  background-color: #F6FDF3;
+  border-radius: 6px;
+  color: #8D6E63;
+  box-shadow: 0 2px 6px #8D6E6380;
+  margin: 10px;
+}
+
+.timeline-content a{
+  text-decoration: none;
+  color: #8D6E63;
+}
+
+.timeline-detail:hover {
+  opacity: 0.7;
+}
+
+.index-2-1,
+.timeline-heading,
+.timeline-item {
+  animation: scroll-up linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+@keyframes scroll-up {
+  from {
+    opacity: 0;
+    transform: translateY(1000px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .index {
+    width: 100%;
+    padding: 5px;
+    min-width: 0;
+  }
+
+  /* 検索・カレンダー */
+  .index-1 {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    padding: 10px;
+    margin: 0 0 10px;
+    gap: 15px;
+  }
+
+  .index-1-1,
+  .index-1-2 {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+
+  /* 入力フォーム */
+  .index input,
+  .index select,
+  .index textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  /* 地図 */
+  #map {
+    width: 100%;
+    height: 300px;
+  }
+
+  /* タイムライン */
+  .index-2 {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 5px;
+  }
+
+  .index-2-1 {
+    margin: 5px;
+    min-width: 0;
+  }
+
+  .index-2-2 {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* 中央線 */
+  .index-2-2::before {
+    left: 25px;
+    width: 3px;
+  }
+
+  /* 年・月 */
+  .timeline-heading {
+    justify-content: flex-start;
+    margin: 25px 0 20px;
+    padding-left: 5px;
+  }
+
+  .timeline-heading span {
+    font-size: 18px;
+    padding: 6px 12px;
+  }
+
+  .timeline-month span {
+    font-size: 15px;
+  }
+
+  /* 日ごとの記録 */
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 5px;
+    margin-bottom: 25px;
+  }
+
+  /* 日付 */
+  .timeline-center {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .timeline-day {
+    width: 42px;
+    height: 42px;
+    font-size: 11px;
+    border-width: 3px;
+  }
+
+  /* 写真と本文 */
+  .timeline-photo,
+  .timeline-content {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .timeline-photo {
+    justify-content: flex-start;
+  }
+
+  .timeline-photo img,
+  .no-image {
+    width: 100%;
+    max-width: 20%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .no-image {
+    min-height: 100px;
+  }
+
+  .timeline-content {
+    padding: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-content a {
+    font-size: 13px;
+  }
+}
+
+/* 小さいスマホ */
+@media screen and (max-width: 400px) {
+
+  .index {
+    padding: 3px;
+  }
+
+  .index-1,
+  .index-2 {
+    padding: 5px;
+  }
+
+  #map {
+    height: 250px;
+  }
+
+  .index-2-2::before {
+    left: 22px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .timeline-day {
+    width: 38px;
+    height: 38px;
+    font-size: 10px;
+  }
+
+  .timeline-heading span {
+    font-size: 16px;
+  }
+}

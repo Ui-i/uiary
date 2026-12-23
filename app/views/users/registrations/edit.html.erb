@@ -1,0 +1,69 @@
+<%= stylesheet_link_tag 'users_sessions_new', :media => "all" %>
+
+<div class="cover">
+  <div class="new-1">
+
+    <h1>編集</h1>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <%= render "users/shared/error_messages", resource: resource %>
+
+      <div >
+        <h1><%= f.label :ニックネーム %></h1>
+        <%= f.text_field :name, autofocus: true, autocomplete: "name", class:"date-form" %>
+      </div>
+<br>
+      <div >
+        <h1><%= f.label :アイコン %></h1>
+        <%= f.file_field :image, class: "file-image"  %>
+      </div>
+<br>
+      <div >
+        <h1><%= f.label :プロフィール %></h1>
+        <%= f.text_area :profile, autofocus: true %>
+      </div>
+<br>
+      <div >
+        <h1><%= f.label :メールアドレス %></h1>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:"date-form" %>
+      </div>
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <div>
+          <h1>Currently waiting confirmation for: <%= resource.unconfirmed_email %></h1>
+        </div>
+      <% end %>
+<br>
+      <div >
+        <h1><%= f.label :パスワード変更 %> <i>(変えたい人だけ)</i></h1>
+        <%= f.password_field :password, autocomplete: "new-password", class:"date-form" %>
+        <% if @minimum_password_length %>
+        <em><%= @minimum_password_length %> 文字以上</em>
+        <% end %>
+      </div>
+<br>
+      <div >
+        <h1><%= f.label :パスワード再確認 %></h1>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class:"date-form" %>
+      </div>
+<br>
+      <div >
+        <h1><%= f.label :現在のパスワード %> <i>(パスワード変更時)</i></h1>
+        <%= f.password_field :current_password, autocomplete: "current-password", class:"date-form" %>
+      </div>
+
+      <div>
+        <%= f.submit "更新", class:"button" %>
+      </div>
+    <% end %>
+<br>
+    <h1>アカウント消去</h1>
+
+    <div>
+      <%= button_to "消去", registration_path(resource_name), data: { confirm: "よろしいか", turbo_confirm: "よろしいか" }, method: :delete, class:"button" %>
+    </div>
+
+    <h1><%= link_to "戻る", :back, class:"link" %></h1>
+
+  </div>
+</div>

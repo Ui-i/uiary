@@ -1,0 +1,181 @@
+<%= stylesheet_link_tag 'show', :media => "all" %>
+
+<% content_for :head do %>
+  <meta name="turbo-visit-control" content="reload">
+<% end %>
+
+<div class="show">
+  <div class="show-back-1">
+  <div class="new-1">
+    <div class="new-1-1">
+      <div class="new-1-1-1">
+        <div class="show-date">
+          <h1><%= @log.start_time.strftime("%Y-%m-%d") %></h1>
+
+          <div class="show-button">
+            <% if user_signed_in? && current_user.id == @log.user_id %>
+              <div class="show-delete">
+              <%= button_to "削除",
+                  log_path(@log.id),
+                  method: :delete,
+                  class: "button",
+                  data: { turbo_confirm: "本当に消すの？" } %>
+              </div>
+              <div class="show-edit">
+                <%= button_to "編集",
+                    edit_log_path(@log.id),
+                    method: :get,
+                    class: "button" %>
+              </div>
+            <% end %> 
+          </div>            
+        </div>  
+
+        <div class="show-feeling">
+          <h1>
+            <span>気分</span>
+            <span class="star-rating">
+              <span class="star-rating-front" style="width: <%= getPercent(@log.overall) %>%;">★★★★★</span>
+              <span class="star-rating-back">★★★★★</span>
+            </span>
+          </h1>
+        </div>
+
+        <div class="show-title">
+          <h1>
+            <span>温言</span>
+          </h1>
+            <%= @log.title %>
+          
+        </div>
+
+        <div class="show-tags">
+          <h1>
+            <span>タグ</span> 
+          </h1>         
+            <% @log.tags.each do |tag| %>
+              <span><%= tag.name %></span>
+            <% end %>
+   
+        </div>  
+
+        <div class="show-exercise">
+          <h1>
+            <span>運動</span>
+            <%= @log.exercise %>
+            <span>分</span>
+          </h1>
+        </div>
+
+        <div class="show-sleep">
+          <h1>
+            <span>睡眠</span>
+            <%= @log.sleep %>
+            <span>分</span>
+          </h1>
+        </div>
+
+        <div class="show-study">
+          <h1>
+            <span>勉強</span>
+            <%= @log.study %>
+            <span>分</span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="new-1-1-2">
+        <div class="show-image">
+          <h1>写真</h1>
+          <% if @log.image.attached? %>
+            <%= image_tag @log.image, width: '90%' %>
+          <% end %>      
+        </div>
+
+        <div class="show-map">
+          <div id='map'></div>
+
+          <!-- js部分 -->
+          <script>
+            let map
+            let marker
+
+            function initMap(){
+              geocoder = new google.maps.Geocoder()
+
+              map = new google.maps.Map(document.getElementById('map'), {
+                center: {lat: <%= @log.lat %>, lng: <%= @log.lng %>},
+                zoom: 15,
+              });
+
+              marker = new google.maps.Marker({
+                position: {lat: <%= @log.lat %>, lng: <%= @log.lng %>},
+                map: map
+              });
+            }
+          </script>
+
+          <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-4966mnW9V4ynEBfg0JODdfOHE5j7frA&callback=initMap" async defer></script>  
+        </div>
+      </div>   
+    </div>  
+
+    <div class="show-log">
+      <%= @log.body %>
+    </div> 
+
+    <div class="new-1-fold">
+      <% if @previous_log.present? %>
+        <h1><%= link_to "前の日", log_path(@previous_log), class: "show-pre" %></h1>
+      <% else %>
+        <h1><%= link_to "刻む", new_log_path, class: "show-pre" %></h1>
+      <% end %>    
+    </div>
+  </div>
+  </div>
+
+  <div class="new-binding">
+    <% 6.times do %>
+      <span class="binding-ring"></span>
+    <% end %>
+  </div>  
+
+  <div class="show-back-2">
+  <div class="new-2">
+    <div class="new-2-1">
+      <div class="calendar">
+        <%= month_calendar(attribute: :start_time, start_attribute: :start_time, end_attribute: :end_time, events: @ca) do |date, ca| %>
+          <h1><%= date.day %></h1>
+          <% ca.each do |l| %>
+            <p><%= link_to l.title, log_path(l.id), class:"calendar-link" %></p>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="new-2-2">
+      <div class="new-2-2-1">
+        <%= link_to logs_path do %>
+          <%= image_tag 'scroll.png', class:"scroll-graph" %>
+          <h1 class="scroll-text"><%= "#{current_user.name}史" %></h1>
+        <% end %>         
+      </div>
+
+      <div class="new-2-2-2">
+        <%= link_to logs_graph_path do %>
+          <%= image_tag 'graph.png', class:"scroll-graph" %>
+          <h1 class="graph-text">グラフ</h1>
+        <% end %>            
+      </div>
+    </div>  
+
+    <div class="new-2-fold">
+      <% if @next_log.present? %>
+        <h1><%= link_to "次の日", log_path(@next_log), class: "show-next" %></h1>
+      <% else %>
+        <h1><%= link_to "刻む", new_log_path, class: "show-next" %></h1>
+      <% end %>    
+    </div>
+  </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+.hello-1 {
+  display: flex;
+  flex-flow: column;
+  justify-content: center; /* 縦方向の中央 */
+  align-items: center;     /* 横方向の中央 */
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.hello-1-1 {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.hello-1-1 img {
+  max-width: 500px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.hello-1-2 {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  font-size: 5px;
+}
+
+.hello-1-2::-webkit-scrollbar {
+  display: none;
+}
+
+.hello-slide {
+  flex: 0 0 100%;
+  width: 100%;
+
+  box-sizing: border-box;
+  padding: 50px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  scroll-snap-align: start;
+}
+
+
+
+.cover:has(.link-1:hover) {
+  transform: perspective(1200px) rotateY(-15deg);
+}
+
+.link-1{
+  color: #8D6E63; 
+  text-decoration: none; 
+}
+
+.link-1:hover {
+  opacity: 0.7;
+}
+

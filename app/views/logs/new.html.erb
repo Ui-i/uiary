@@ -1,0 +1,206 @@
+<%= stylesheet_link_tag 'new', :media => "all" %>
+
+<% content_for :head do %>
+  <meta name="turbo-visit-control" content="reload">
+<% end %>
+
+<div class="new"> 
+
+  <%= form_for @log do |f| %> 
+    <div class="show-back-1">
+    <div class="new-1">
+      <div class="new-1-1"> 
+        <div class="new-1-1-1"> 
+          <div class="new-date">
+            <h1><%= f.label :start_time,'日付（必須）' %></h1>
+            <p><%= f.date_field :start_time, required: true, class: "date-form" %></p>
+          </div>
+
+          <div class="new-feeling">
+            <h1><%= f.label :post_form,'気分' %></h1>
+            <div class="post_form">
+              <%= f.radio_button :overall, 5 ,id: 'star1'%>
+              <label for="star1"><span class="text">2.最高</span>★</label>
+
+              <%= f.radio_button :overall, 4 ,id: 'star2'%>
+              <label for="star2"><span class="text">1.良い</span>★</label>
+
+              <%= f.radio_button :overall, 3 ,id: 'star3'%>
+              <label for="star3"><span class="text">0.普通</span>★</label>
+
+              <%= f.radio_button :overall, 2 ,id: 'star4'%>
+              <label for="star4"><span class="text">-1.悪い</span>★</label>
+
+              <%= f.radio_button :overall, 1 ,id: 'star5'%>
+              <label for="star5"><span class="text">-2.最悪</span>★</label>
+            </div>
+          </div>
+
+          <div class="new-title">
+            <h1><%= f.label :title,'温言（必須）' %></h1>
+            <p><%= f.text_field :title, :size => 20, required: true, class:"text-form" %></p>
+          </div>
+
+          <div class="new-tags">
+            <h1><%= f.label :tag_ids,'タグ' %></h1>
+            <div class='form-group'>
+              <%= f.collection_check_boxes(:tag_ids, current_user.tags, :id, :name) do |tag| %>
+                <div class='form-check'>
+                  <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </div>  
+
+          <div class="new-time">
+            <h1><%= f.label :body,'運動' %></h1>
+            <%= f.number_field :exercise, min: 0, class:"time-form" %>
+            <h1>分</h1>
+          </div>  
+
+          <div class="new-time"> 
+            <h1><%= f.label :sleep,'睡眠' %></h1>
+            <%= f.number_field :sleep, min: 0, class:"time-form" %>
+            <h1>分</h1>
+          </div>
+
+          <div class="new-time">      
+            <h1><%= f.label :study,'勉強' %></h1>
+            <%= f.number_field :study, min: 0, class:"time-form" %>
+            <h1>分</h1>
+          </div>
+        </div>
+
+        <div class="new-1-1-2"> 
+          <div class="new-image">    
+            <h1><%= f.label :image,'写真' %></h1>
+            <%= f.file_field :image, class: "file-image" %>
+            <% if @log.image.attached? %>
+              <%= image_tag @log.image, width: '90'%>
+            <% end %>    
+          </div>   
+
+          <div class="new-map">
+            <div class="actions">
+              <%= f.text_field :lat,:value =>"緯度", id: :lat, class:"map-form" %>
+              <%= f.text_field :lng,:value =>"経度", id: :lng, class:"map-form" %>
+            </div>
+
+            <h1><%= f.label :address,'場所' %></h1>
+            <div class="new-map-1">
+              <input id="address" type="textbox" class="text-form">
+              <input type="button" value="検索" onclick="codeAddress()" class="button">
+            </div>                
+
+            <div id='map'></div>
+
+            <script>
+              //初期マップの設定
+              let map
+              let marker
+
+              function initMap(){
+                geocoder = new google.maps.Geocoder()
+
+                map = new google.maps.Map(document.getElementById('map'), {
+                  center: {lat: 35.6803997, lng:139.7690174},
+                  zoom: 15,
+                });
+              }
+
+              //検索後のマップ作成
+              let geocoder
+              let aft
+
+              function codeAddress(){
+                let inputAddress = document.getElementById('address').value;
+
+                geocoder.geocode({ 'address': inputAddress}, function(results, status) {
+                  if (status == 'OK') {
+                    if (aft == true){
+                      marker.setMap(null);
+                    }
+
+                    map.setCenter(results[0].geometry.location);
+
+                    marker = new google.maps.Marker({
+                      map: map,
+                      position: results[0].geometry.location,
+                      draggable: true
+                    });
+
+                    aft = true
+
+                    document.getElementById('lat').value = results[0].geometry.location.lat();
+                    document.getElementById('lng').value = results[0].geometry.location.lng();
+
+                    google.maps.event.addListener(marker, 'dragend', function(ev){
+                      document.getElementById('lat').value = ev.latLng.lat();
+                      document.getElementById('lng').value = ev.latLng.lng();
+                    });
+
+                  } else {
+                    alert('該当する結果がありませんでした：' + status);
+                  }
+                });   
+              }
+            </script>
+            <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-4966mnW9V4ynEBfg0JODdfOHE5j7frA&callback=initMap" async defer></script>    
+          </div>
+        </div> 
+      </div>
+
+      <div class="new-log">
+        <%= f.text_area :body %>
+      </div>   
+
+      <div class="new-submit">
+        <%= f.submit "保存", class:"button" %>
+      </div>           
+
+    </div>
+    </div>
+
+    <div class="new-binding">
+      <% 6.times do %>
+        <span class="binding-ring"></span>
+      <% end %>
+    </div>
+
+    <div class="show-back-2">
+    <div class="new-2">
+      <div class="new-2-1">
+        <div class="calendar">
+          <%= month_calendar(attribute: :start_time, start_attribute: :start_time, end_attribute: :end_time, events: @ca) do |date, ca| %>
+            <h1><%= date.day %></h1>
+            <% ca.each do |l| %>
+              <p><%= link_to l.title, log_path(l.id), class:"calendar-link" %></p>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="new-2-2">
+        <div class="new-2-2-1">
+          <%= link_to logs_path do %>
+            <%= image_tag 'scroll.png', class:"scroll-graph" %>
+            <h1 class="scroll-text"><%= "#{current_user.name}史" %></h1>
+          <% end %>         
+        </div>
+
+        <div class="new-2-2-2">
+          <%= link_to logs_graph_path do %>
+            <%= image_tag 'graph.png', class:"scroll-graph" %>
+            <h1 class="graph-text">グラフ</h1>
+          <% end %>            
+        </div>
+      </div>  
+    </div>
+    </div>
+  <% end %>
+
+</div>
+

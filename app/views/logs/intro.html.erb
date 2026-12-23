@@ -1,0 +1,72 @@
+<div class ="grah"></div>
+<%= stylesheet_link_tag 'intro', :media => "all" %>
+
+<div class="intro">
+  <h1>
+    <span>刻</span>
+    <span>め</span>
+    <span>。</span>
+  </h1>
+
+<%# localでは以下を消す必要あり %>
+
+  <div class="intro-f">
+    <div class="intro-f1">
+      <div class="intro-f-text">
+        <h5>刻んだ記録が一本の線になります</h5>
+      </div>
+      <%= link_to logs_path, class: "intro-f-image" do %>
+        <%= image_tag 'scroll.png', class:"scroll-graph" %>
+        <h5 class="scroll-text"><%= "#{current_user.name}史" %></h5>
+      <% end %>
+    </div>  
+
+    <div class="intro-f1">
+      <div class="intro-f-text">
+        <h5>一目で分かるグラフになります</h5>
+      </div>
+      <%= link_to logs_graph_path, class: "intro-f-image" do %>
+        <%= image_tag 'graph.png', class:"scroll-graph" %>
+      <% end %>
+    </div>
+
+    <div class="intro-f1">
+      <div class="intro-f-text">
+        <h5>ニックネームやタグを変更できます</h5>
+      </div>  
+        <%= link_to user_path(current_user.id), class: "intro-f-image" do %>
+          <%= image_tag 'setting.png', class:"scroll-graph" %>
+        <% end %>            
+    </div>
+
+    <div class="intro-f1">
+      <div class="intro-f-text">
+        <h5>今日を刻め</h5>
+      </div>
+      <%= link_to new_log_path, class: "intro-f-image" do %>
+        <%= image_tag 'pencil.png', class:"scroll-graph" %>
+      <% end %>
+    </div>
+
+    <div class="intro-f1">
+      <div class="intro-f-text">
+        <h5>注意<br>
+        <ul>
+          <li>編集を押すと地図情報がリセットされるので、お手数ですがもう一度同じ場所を検索してください。<br>※欠陥すぎ</li>
+          <li>メールアドレスは存在しないものでも構いません。<br>※なんでやねん</li>
+          <li>パスワードは忘れると再設定ができません。ご了承ください。</li>
+          <li>パソコンに加えスマホにも対応しているつもりです。<br>※努力の成果</li>
+          <li>カレンダーの時刻が標準時に合わせられているので経度0度付近の方以外は今日の表示がずれることがあります。</li>
+          <li>不具合がありましたら<br>u.s108@icloud.com<br>までご連絡ください。あまりメールを見ないので気づかなかったらすみません。<br>※努力不足</li>
+        </ul>
+        </h5>
+      </div>
+      <div class="intro-f-image">
+        <%= image_tag 'watch.png', class:"scroll-graph" %>
+      </div>        
+      
+    </div>    
+  </div>
+</div>
+
+<div class ="graf"></div>

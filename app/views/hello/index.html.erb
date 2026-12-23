@@ -1,0 +1,44 @@
+<%= stylesheet_link_tag 'helloindex', :media => "all" %>
+<div class ="cover">
+
+    <div class="hello-1">
+        <div class="hello-1-1">
+            <%= image_tag "Uiary.png", alt: "Uiary", size: '400x400'%>
+        </div>
+
+        <div class="hello-1-2">
+            <div class="hello-slide">
+                <h1>日記は自分の内部に起こりつつある事を、<br>はっきり当人に知らせてくれる。</h1>
+                <br>
+                <h1>（サルトル『嘔吐』）</h1>
+            </div>
+
+            <div class="hello-slide">
+                <h1>日記とは自己との対話である。</h1>
+                <br>
+                <h1>（トルストイ『復活』）</h1>
+            </div>
+
+            <div class="hello-slide">
+                <h1>日記楽しい。</h1>
+                <br>
+                <h1>（鵜池優太）</h1>
+            </div>
+        </div>
+    <% if user_signed_in? %>
+      <div class="header-list">
+        <h1><%= link_to "刻む", new_log_path, class:"link-1" %></h1>
+      </div> 
+    <% else %>
+      <div class="header-list">
+        <h1>
+        <%= link_to "ログイン", new_user_session_path, class:"link-1" %><br>
+        <%= link_to "新規登録", new_user_registration_path, class:"link-1" %>
+        </h1>
+      </div>  
+    <% end %>
+    <br>
+    <br>
+    </div>
+</div>
+

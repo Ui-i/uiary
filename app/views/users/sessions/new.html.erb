@@ -1,0 +1,28 @@
+<%= stylesheet_link_tag 'users_sessions_new', :media => "all" %>
+
+<div class="cover">
+    <div class="new-1">
+      <h1>ログイン</h1>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+        <div class="field">
+          <h1><%= f.label :メール： %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+          </h1>
+        </div>
+
+        <div class="field">
+          <h1><%= f.label :パスワード： %>
+          <%= f.password_field :password, autocomplete: "current-password" %>
+          </h1>
+        </div>
+
+        <div class="actions">
+          <%= f.submit "ログイン" %>
+        </div>
+      <% end %>
+
+      <%= render "users/shared/links" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<%= stylesheet_link_tag 'usershow', :media => "all" %>
+
+<div class="cover">
+  <div class="new-1">
+
+    <% if @user.image.attached? %>
+      <%= image_tag @user.image %>
+    <% end %>
+
+    <h1>名前 : <%= @user.name %></h1>
+    <h1>メールアドレス : <%= @user.email %></h1>
+    <h1>プロフィール : <%= @user.profile %></h1>
+
+    <% if current_user.id == @user.id %>
+      <h1><%= link_to "編集", edit_user_registration_path, class:"button" %></h1>
+    <% end %>
+
+    <h1><br>タグ管理</h1>
+
+    <%= form_tag create_tag_user_path(@user), method: :post do %>
+      <%= text_field_tag :tag, "例：仕事、学校", class: "date-form" %>
+      <%= submit_tag '追加', class:"button" %>
+    <% end %>
+
+    <% @tags.each do |tag| %>
+      <%= tag.name %>
+
+      <%= button_to "削除",
+          destroy_tag_user_path(@user, tag_id: tag.id),
+          method: :delete,
+          class: "button",
+          data: { turbo_confirm: "本当に消すの？" } %>
+    <% end %>
+
+    <br>
+
+
+      <%= button_to 'ログアウト',
+          destroy_user_session_path,
+          method: :delete,
+          class:"button" %>
+
+  </div>
+</div>

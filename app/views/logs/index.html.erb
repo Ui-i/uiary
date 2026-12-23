@@ -1,0 +1,188 @@
+<%= stylesheet_link_tag 'index', :media => "all" %>
+
+<div class ="grah"></div>
+<div class="index">
+  <div class="index-1">
+    <div class="index-1-1">
+      <h3>日記検索</h3>
+
+      <%= form_with url: logs_path, method: :get, local: true do %>
+
+        <h4>範囲</h4>
+        <%= label_tag :start_s, "開始日" %>
+        <%= date_field_tag :start_s, @start_s, class:"date-form" %>
+        <%= label_tag :end_s, "終了日" %>
+        <%= date_field_tag :end_s, @end_s, class:"date-form" %>
+    
+        <h4>毎年の変化</h4>
+
+        <%= select_tag :month,
+            options_for_select((1..12).map { |m| ["#{m}月", m] }, params[:month]),
+            include_blank: "月を選択", class:"date-form" %>
+        <%= select_tag :day,
+            options_for_select((1..31).map { |d| ["#{d}日", d] }, params[:day]),
+            include_blank: "日を選択", class:"date-form" %>  
+
+        <h4>毎週の変化</h4>
+
+        <% weekdays = [
+          ["日曜日", 0],
+          ["月曜日", 1],
+          ["火曜日", 2],
+          ["水曜日", 3],
+          ["木曜日", 4],
+          ["金曜日", 5],
+          ["土曜日", 6]
+        ] %>
+        <% weekdays.each do |name, number| %>
+          <%= check_box_tag "weekdays[]",
+              number,
+              @selected_weekdays.include?(number.to_s),
+              id: "weekday_#{number}" %>
+          <%= label_tag "weekday_#{number}", name %>
+        <% end %>
+
+        <h4>タグを含める</h4>
+
+        <% current_user.tags.each do |tag| %>
+          <%= check_box_tag "tag_ids[]",
+              tag.id,
+              @selected_tag_ids.include?(tag.id.to_s),
+              id: "tag_#{tag.id}" %>
+          <%= label_tag "tag_#{tag.id}", tag.name %>
+        <% end %>
+
+        <h4>タグをはじく</h4>
+
+        <% current_user.tags.each do |tag| %>
+          <%= check_box_tag "exclude_tag_ids[]",
+              tag.id,
+              @excluded_tag_ids.include?(tag.id.to_s),
+              id: "exclude_tag_#{tag.id}" %>
+          <%= label_tag "exclude_tag_#{tag.id}", tag.name %>
+        <% end %>
+        <br>
+
+        <%= submit_tag "検索", class:"button" %>
+      <% end %>
+    </div>
+
+
+    <div class="index-1-2">
+      <div class="calendar">
+        <%= month_calendar(attribute: :start_time, start_attribute: :start_time, end_attribute: :end_time, events: @ca) do |date, ca| %>
+          <%= date.day %>
+          <% ca.each do |l| %>
+            <p><%= link_to l.title, log_path(l.id) %></p>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="index-2">
+
+    <div class="index-2-1">
+      <div id='map'></div>
+
+      <!-- js部分 -->
+      <script>
+          function initMap() {
+
+            let latlng = new google.maps.LatLng(38.60, 139.5);
+
+            let styles = [
+                {
+                  stylers: [
+                  { "saturation": 0 },
+                  { "lightness": 0 }
+                  ]
+                }
+                ];
+
+            let gmap = new google.maps.Map(document.getElementById('map'), {
+                zoom: 5.5,
+                styles: styles,
+                center: latlng
+            });
+            let transitLayer = new google.maps.TransitLayer();
+            transitLayer.setMap(gmap);
+
+            
+
+            <% @logs.each do |m|%> 
+              ( function() { 
+                let markerLatLng = { lat: <%= m.lat %>, lng: <%= m.lng %> }; 
+                let marker = new google.maps.Marker({ 
+                  position: markerLatLng, 
+                  map: gmap 
+                });
+
+                let infowindow = new google.maps.InfoWindow({
+                  position: markerLatLng,
+                  content: "<a href='<%= log_url(m.id) %>' target='_blank'><%= m.body %></a>"
+                }); 
+                marker.addListener('click', function() {
+                  infowindow.open(gmap, marker);
+                });
+
+                })();
+            <% end %>
+          }
+      </script>
+
+      <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-4966mnW9V4ynEBfg0JODdfOHE5j7frA&callback=initMap" async defer></script>  
+    </div>
+
+
+
+    <div class="index-2-2">
+
+      <% @logs.order(:start_time).group_by { |log| log.start_time.year }.each do |year, year_logs| %>
+
+        <div class="timeline-heading">
+          <span><%= year %>年</span>
+        </div>
+
+        <% year_logs.group_by { |log| log.start_time.month }.each do |month, month_logs| %>
+
+          <div class="timeline-heading timeline-month">
+            <span><%= month %>月</span>
+          </div>
+
+          <% month_logs.each do |log| %>
+
+            <div class="timeline-item">
+
+              <div class="timeline-photo">
+                <% if log.image.attached? %>
+                  <%= image_tag log.image %>
+                <% else %>
+                  <div class="no-image"></div>
+                <% end %>
+              </div>
+
+              <div class="timeline-center">
+                <span class="timeline-day">
+                  <%= log.start_time.day %>日
+                </span>
+              </div>
+
+              <div class="timeline-content">
+                <%= link_to log_path(log.id), class: "timeline-detail" do %>
+                  <div class="timeline-body">
+                    <strong><%= log.body %></strong>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+<div class ="graf"></div>
+
+

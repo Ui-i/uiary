@@ -1,0 +1,200 @@
+#map {
+height: 300px;    
+width: 100%;
+}
+
+.edit-map{
+  padding: 0px 27px 0px 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* =========================
+   スマホ対応
+========================= */
+
+@media screen and (max-width: 768px) {
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .new,
+  .new form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 10px;
+    gap: 15px;
+  }
+
+  /* 右ページ・リングを非表示 */
+  .show-back-2,
+  .new-binding {
+    display: none;
+  }
+
+  /* 左ページ */
+  .show-back-1,
+  .new-1,
+  .new-1-1,
+  .new-1-1-1,
+  .new-1-1-2,
+  .new-log {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    gap: 15px;
+  }
+
+  .new-1 {
+    padding: 15px;
+  }
+
+  /* 各入力欄 */
+  .new-date,
+  .new-feeling,
+  .new-title,
+  .new-tags,
+  .new-time,
+  .new-image,
+  .edit-map {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .new h1 {
+    font-size: 18px;
+  }
+
+  .new input,
+  .new textarea,
+  .new select {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .date-form,
+  .text-form,
+  .map-form,
+  .new-log textarea {
+    width: 100%;
+  }
+
+  .new-log textarea {
+    display: block;
+    min-height: 200px;
+    resize: vertical;
+  }
+
+  .time-form {
+    width: 75px;
+  }
+
+  .new-time {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .new-time h1 {
+    margin: 0;
+  }
+
+  .post_form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .new-image img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .file-image {
+    width: 100%;
+  }
+
+  /* 地図 */
+  .edit-map-1 {
+    display: flex;
+    width: 100%;
+    gap: 5px;
+  }
+
+  .edit-map-1 input[type="text"] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .edit-map-1 .button {
+    flex-shrink: 0;
+  }
+
+  #map {
+    width: 100%;
+    max-width: 100%;
+    height: 250px;
+  }
+
+  /* 保存 */
+  .new-submit {
+    width: 100%;
+    margin-top: 15px;
+    text-align: center;
+  }
+
+  .new-submit .button {
+    width: 80%;
+    max-width: 300px;
+    min-height: 45px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .new,
+  .new-1 {
+    padding: 5px;
+  }
+
+  .new h1 {
+    font-size: 16px;
+  }
+
+  .post_form {
+    gap: 2px;
+  }
+
+  #map {
+    height: 220px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .show-back-1 {
+    display: contents;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .show-back-2 {
+    display: none;
+  }
+}

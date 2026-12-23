@@ -1,0 +1,139 @@
+.grah{
+  height: 50px;
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(
+    0deg,
+    #F6FDF3FF 0%,
+    #F6FDF3C0 25%,
+    #F6FDF380 50%,
+    #F6FDF340 75%,
+    #F6FDF300 100%)
+}
+
+.graf{
+  height: 50px;
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(
+    180deg,
+    #F6FDF3FF 0%,
+    #F6FDF3C0 25%,
+    #F6FDF380 50%,
+    #F6FDF340 75%,
+    #F6FDF300 100%)
+}
+
+.graph{
+  display: flex;
+  flex-flow: column;
+  justify-content: space-around;
+  gap:20px;
+  flex: 1;
+  padding: 30px 30px 30px 30px;
+  min-width: 0;
+  border-radius: 0px;    
+  width: 100%;
+
+  
+  box-sizing: border-box;
+  background-color: #F6FDF3;      
+}
+
+.graph-1-1{
+  display: flex;
+  flex-flow: column;
+  justify-content: space-around;
+  gap:20px;
+  padding: 10px;
+  margin: 10px;
+ 
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #8D6E6380; 
+}
+
+
+.graph-2-1{
+  display: flex;
+  flex-flow: column;
+  justify-content: space-around;
+  gap:20px;
+  padding: 10px;
+  margin: 10px;
+ 
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #8D6E6380;  
+}
+
+.graph-3{
+  padding: 10px;
+  margin:10px;
+  display: flex;
+  flex-flow: column;
+  justify-content: space-around;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #8D6E6380; 
+}
+
+
+.graph-1-1-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+}
+
+.graph-1-1-chart {
+  width: 100%;
+  min-width: 0;
+  flex: none;
+}
+
+.graph-1-1-average {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #8D6E6380;
+  padding: 10px;
+  flex: none;
+}
+
+.graph-1-1-average p {
+  color: #8D6E63;
+}
+
+.graph-1-1-average strong {
+  font-size: 24px;
+  color: #8D6E63;
+}
+
+h2,
+.graph-1-1,
+.graph-2-1,
+.graph-3 {
+  animation: scroll-up linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+@keyframes scroll-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

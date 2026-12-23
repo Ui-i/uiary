@@ -1,0 +1,143 @@
+.intro {
+  padding: 10px;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #F6FDF3;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.intro h1 {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  color: #8D6E63;
+  font-size: 450px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.intro h1 span {
+  display: block;
+  opacity: 0;
+  transform: translateY(105%);
+  animation: title-up 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+.intro h1 span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.intro h1 span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* 4つのブロックを縦並び */
+.intro-f {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* 写真を左、文章を右 */
+.intro-f1 {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  width: 100%;
+  gap: 30px;
+}
+
+/* 左側の写真 */
+.intro-f-image {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+}
+
+/* 写真 */
+.scroll-graph {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+/* 右側の文章 */
+.intro-f-text {
+  flex: 1;
+  text-align: left;
+}
+
+.intro-f-text h5 {
+  font-size: 22px;
+  margin: 0;
+}
+
+/* 画像中央の文字 */
+.scroll-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: #8D6E63;
+  font-size: 16px;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* タグの文字だけ10%下げる */
+.intro-f1:nth-child(3) .scroll-text {
+  top: 60%;
+}
+
+
+@keyframes title-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .intro {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 10px;
+  }
+
+  .intro h1 {
+    font-size: 20vw;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .intro-f1 {
+    gap: 15px;
+  }
+
+  .intro-f-image {
+    width: 110px;
+    height: 110px;
+  }
+
+  .scroll-graph {
+    width: 100px;
+    height: 100px;
+  }
+
+  .intro-f-text h5 {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,195 @@
+<%= stylesheet_link_tag 'graph', :media => "all" %>
+
+<div class ="grah"></div>
+
+<div class="graph">
+  <div class="graph-1">
+    <h2>単純集計</h2>
+      <% @graph_data.each do |column_name, data| %>
+        <div class="graph-1-1">
+          <h3><%= @graph_labels[column_name] || column_name %></h3>
+
+          <% if data.present? %>
+            <div class="graph-1-1-content">
+
+              <div class="graph-1-1-chart">
+                <% if column_name == "overall" %>
+                  <%= line_chart data,
+                      download: true,
+                      xtitle: "日付",
+                      ytitle: "#{@graph_labels[column_name]}",
+                      discrete: true,
+                      curve: false,
+                      colors: ["#8D6E63"] %>
+                <% else %>
+                  <%= column_chart data,
+                      download: true,
+                      xtitle: "日付",
+                      ytitle: "#{@graph_labels[column_name]}",
+                      discrete: true,
+                      colors: ["#8D6E63"] %>
+                <% end %>
+              </div>
+
+              <div class="graph-1-1-average">
+                <% values = data.values.compact %>
+                <% if values.any? %>
+                  <p>平均</p>
+                  <strong>
+                    <%= number_with_precision(values.sum.to_f / values.size, precision: 2) %>
+                  </strong>
+                <% else %>
+                  <p>平均値なし</p>
+                <% end %>
+              </div>
+
+            </div>
+          <% else %>
+            <p>該当するデータがありません。</p>
+          <% end %>
+        </div>
+      <% end %>
+  </div>
+
+    <div class="graph-2">
+      <h2>クロス集計</h2>
+
+      <div class="graph-2-1"> 
+        <% if @cross_data.present? %>
+
+          <h3>
+            <%= @graph_labels[@cross_x] || @cross_x %> と
+            <%= @graph_labels[@cross_y] || @cross_y %> のクロス集計
+          </h3>
+
+          <%= column_chart @cross_data,
+              xtitle: "#{@graph_labels[@cross_x]}",
+              ytitle: "#{@graph_labels[@cross_y]}（平均）",
+              download: true, 
+              colors: ["#8D6E63"] %>
+
+        <% else %>
+          <p>クロス集計できるデータがありません。</p>
+
+        <% end %>
+    </div>  
+  </div>
+
+  <h2>検索</h2>  
+  <div class="graph-3">
+  
+  
+    <%= form_with url: request.path, method: :get, local: true do %>
+
+      <%= hidden_field_tag :graph_mode, "date" %>
+        
+      <h4>日付の範囲</h4>
+
+      <%= label_tag :start_date, "開始日" %>
+      <%= date_field_tag :start_date, @start_date, class:"date-form" %>
+
+      <%= label_tag :end_date, "終了日" %>
+      <%= date_field_tag :end_date, @end_date, class:"date-form" %>
+
+
+      <h4>集計期間</h4>
+
+     <%= select_tag :graph_period,
+        options_for_select(
+          [
+            ["日ごと", "day"],
+            ["週ごと", "week"],
+            ["月ごと", "month"],
+            ["年ごと", "year"]
+          ],
+          @graph_period
+      ), class:"date-form" %>
+      
+
+      <h4>毎年の同じ日付で絞り込み</h4>
+
+
+      <%= select_tag :graph_month,
+          options_for_select(
+            (1..12).map { |m| ["#{m}月", m] },
+            @graph_month
+          ),
+          include_blank: "月", class:"date-form" %>
+
+      <%= select_tag :graph_day,
+          options_for_select(
+            (1..31).map { |d| ["#{d}日", d] },
+            @graph_day
+          ),
+          include_blank: "日", class:"date-form" %>
+          
+
+      
+      <h4>曜日を選択</h4>
+
+      <% @weekdays.each do |name, number| %>
+        <div>
+          <%= check_box_tag "weekdays[]", number,
+              @selected_weekdays.include?(number.to_s),
+              id: "weekday_#{number}" %>
+          <%= label_tag "weekday_#{number}", name %>
+        </div>
+      <% end %>
+
+      <h4>含めるタグを選択</h4>
+
+      <% current_user.tags.each do |tag| %>
+        <div>
+          <%= check_box_tag "tag_ids[]", tag.id,
+              Array(params[:tag_ids]).include?(tag.id.to_s),
+              id: "tag_#{tag.id}" %>
+
+          <%= label_tag "tag_#{tag.id}", tag.name %>
+        </div>
+      <% end %>
+
+
+      <h4>除外するタグを選択</h4>
+
+      <% current_user.tags.each do |tag| %>
+        <div>
+          <%= check_box_tag "exclude_tag_ids[]", tag.id,
+              Array(params[:exclude_tag_ids]).include?(tag.id.to_s),
+              id: "exclude_tag_#{tag.id}" %>
+
+          <%= label_tag "exclude_tag_#{tag.id}", tag.name %>
+        </div>
+      <% end %>
+        
+
+
+      <%= hidden_field_tag :graph_mode, "cross" %>
+
+      <%# クロス集計 %>
+      <h4>1つ目の数値（区分にする項目）</h4>
+      <%= select_tag :cross_x,
+        options_for_select(
+          @graph_options.map { |column| [@graph_labels[column.name] || column.name, column.name] },
+          @cross_x
+          ), class:"date-form" %>
+      
+      <h4>区分幅</h4>
+
+      <%= number_field_tag :cross_interval,
+          @cross_interval || "1",
+          min: 0.1,
+          step: 0.1, class:"date-form" %>
+
+      <h4>2つ目の数値（平均を計算する項目）</h4>
+
+      <%= select_tag :cross_y,
+          options_for_select(
+            @graph_options.map { |column| [@graph_labels[column.name] || column.name, column.name] },
+            @cross_y
+          ), class:"date-form" %>
+
+      <%= submit_tag "グラフを表示", class:"button" %>
+    <% end %>
+  </div>
+</div>
+<div class ="graf"></div>
